@@ -1,0 +1,126 @@
+name: datadna
+
+x-python: &python-service
+  build: .
+  image: datadna/python:local
+  environment:
+    DATABASE_URL: postgresql+psycopg2://datadna:${DATADNA_DB_PASSWORD:?Set DATADNA_DB_PASSWORD in .env}@postgres:5432/datadna
+    ARTIFACT_DIR: /app/artifacts
+  volumes:
+    - models:/app/artifacts
+
+services:
+  postgres:
+    image: timescale/timescaledb-ha:pg16.16-ts2.32.1-all
+    environment:
+      POSTGRES_USER: datadna
+      POSTGRES_DB: datadna
+      POSTGRES_PASSWORD: ${DATADNA_DB_PASSWORD:?Set DATADNA_DB_PASSWORD in .env}
+      PGDATA: /home/postgres/pgdata/data
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=timescaledb
+      - -c
+      - wal_level=logical
+      - -c
+      - max_replication_slots=4
+      - -c
+      - max_wal_senders=4
+      - -c
+      - max_slot_wal_keep_size=4096MB
+    volumes:
+      - postgres_data:/home/postgres/pgdata/data
+    ports:
+      - "127.0.0.1:${DATADNA_DB_PORT:-55432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U datadna -d datadna"]
+      interval: 4s
+      timeout: 4s
+      retries: 30
+  migrate:
+    <<: *python-service
+    command: ["sh", "-ec", "alembic upgrade head && python -c 'from datadna.cdc import create_slot; from datadna.db import make_engine; create_slot(make_engine())'"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    <<: *python-service
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${DATADNA_API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+  worker:
+    <<: *python-service
+    restart: unless-stopped
+    command: ["python", "-m", "datadna.worker"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from datadna.db import make_engine; from datadna.worker import monitor; c=make_engine().connect(); assert monitor(c)['active_workers']"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+  cdc:
+    <<: *python-service
+    restart: unless-stopped
+    command: ["python", "-m", "datadna.cdc"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from datadna.db import make_engine; c=make_engine().connect(); assert c.exec_driver_sql(\"SELECT active FROM pg_replication_slots WHERE slot_name='datadna_slot'\").scalar()"]
+      interval: 6s
+      timeout: 5s
+      retries: 12
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DATADNA_WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1/ && wget -qO /dev/null http://127.0.0.1/api/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    profiles: ["observability"]
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DATADNA_PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+  grafana:
+    image: grafana/grafana:12.0.2
+    profiles: ["observability"]
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${DATADNA_GRAFANA_PASSWORD:-}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    ports:
+      - "127.0.0.1:${DATADNA_GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboard.json:/var/lib/datadna/dashboard.json:ro
+volumes:
+  postgres_data:
+  models:
+  prometheus_data:
+  grafana_data:

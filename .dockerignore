@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+artifacts
+frontend/node_modules
+frontend/dist
+*.sqlite*
+__pycache__
+.pytest_cache
+
+datadna-verification.log
