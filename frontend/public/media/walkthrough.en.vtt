@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.809
+Welcome to DataDNA. Start on the overview,
+where a clean retail baseline gives you a
+
+00:00:05.809 --> 00:00:07.404
+reference for every test.
+
+00:00:07.604 --> 00:00:12.691
+You can see the reliability score, active
+incidents, and the volume of orders.
+
+00:00:13.841 --> 00:00:19.324
+In the guided demo, choose Inject Duplicate
+Transactions. This creates a controlled
+
+00:00:19.324 --> 00:00:21.372
+payment failure in the sandbox.
+
+00:00:21.572 --> 00:00:25.261
+The change is captured so you can follow
+what happens next.
+
+00:00:26.411 --> 00:00:31.448
+Open Data Lineage and select Payment
+Processing. The highlighted paths show how
+
+00:00:31.448 --> 00:00:36.421
+the failure reaches the data pipeline, the
+warehouse, and financial reporting.
+
+00:00:36.621 --> 00:00:40.488
+Switch between upstream and downstream to
+explore either direction.
+
+00:00:41.638 --> 00:00:46.595
+Return to the incident and open the
+recovery preview. Compare the original and
+
+00:00:46.595 --> 00:00:47.612
+proposed values.
+
+00:00:47.812 --> 00:00:51.478
+The sandbox asks you to approve the repair
+before applying it.
+
+00:00:52.628 --> 00:00:58.184
+After approval, DataDNA verifies the
+restored orders against the clean baseline.
+
+00:00:58.384 --> 00:01:04.133
+In this sample run, all six affected orders
+were verified, and the remaining exposure
+
+00:01:04.133 --> 00:01:07.447
+was zero. Now you can try the live demo
+yourself.
