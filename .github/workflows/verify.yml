@@ -1,0 +1,63 @@
+name: Verify DataDNA
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e '.[dev]'
+      - run: ruff check .
+      - run: pytest -q
+      - run: npm ci --prefix frontend
+      - run: npm --prefix frontend run build
+  postgres-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e '.[dev,browser]'
+      - run: python -m playwright install --with-deps chromium
+      - name: Start PostgreSQL laboratory
+        run: |
+          python scripts/configure.py
+          docker compose up -d --build --wait --wait-timeout 240
+      - name: Verify PostgreSQL recovery after a CDC outage
+        run: |
+          set -a
+          source .env
+          set +a
+          echo "::add-mask::$DATADNA_DB_PASSWORD"
+          export DATADNA_POSTGRES_DSN="postgresql+psycopg2://datadna:$DATADNA_DB_PASSWORD@127.0.0.1:$DATADNA_DB_PORT/datadna"
+          export DATADNA_POSTGRES_API="http://127.0.0.1:$DATADNA_API_PORT"
+          pytest -q -m postgres
+      - name: Walk through the web application
+        run: python -m scripts.browser_demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: datadna-console-screenshots
+          path: docs/screenshots
+          if-no-files-found: ignore
+      - name: Service diagnostics
+        if: failure()
+        run: docker compose logs --no-color --tail 150
+      - name: Stop services
+        if: always()
+        run: docker compose down

@@ -1,0 +1,130 @@
+{
+  "host": {
+    "os": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+    "architecture": "arm64",
+    "chip": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.14.2"
+  },
+  "engine": "sqlite",
+  "validation": "in-process test client and durable queue",
+  "peak_process_rss_mib": 525.16,
+  "final_database_mib": 496.05,
+  "results": [
+    {
+      "size": "small",
+      "records": 9297,
+      "orders": 1250,
+      "seed": 42,
+      "ingestion_ms": 122.23,
+      "rows_per_second": 76058.46,
+      "reconciliation_query_ms": 0.255,
+      "rolling_query_ms": 0.942,
+      "evaluation": {
+        "training_ms": 639.85,
+        "inference_ms_per_record": 0.01127,
+        "training_rows": 750,
+        "held_out_cases": 500,
+        "models": {
+          "z_score": {
+            "precision": 1.0,
+            "recall": 0.468,
+            "f1": 0.6376021798365122,
+            "pr_auc_average_precision": 0.8421272132790395,
+            "false_positive_rate": 0.0
+          },
+          "robust_z": {
+            "precision": 1.0,
+            "recall": 0.428,
+            "f1": 0.5994397759103641,
+            "pr_auc_average_precision": 0.8370796509777454,
+            "false_positive_rate": 0.0
+          },
+          "isolation_forest": {
+            "precision": 0.9090909090909091,
+            "recall": 0.04,
+            "f1": 0.07662835249042145,
+            "pr_auc_average_precision": 0.70477122835371,
+            "false_positive_rate": 0.004
+          },
+          "autoencoder": {
+            "precision": 0.9883040935672515,
+            "recall": 0.676,
+            "f1": 0.8028503562945368,
+            "pr_auc_average_precision": 0.8963732483394005,
+            "false_positive_rate": 0.008
+          },
+          "rules": {
+            "precision": 1.0,
+            "recall": 0.932,
+            "f1": 0.9648033126293996,
+            "pr_auc_average_precision": 0.966,
+            "false_positive_rate": 0.0
+          }
+        }
+      },
+      "customer_lookup_indexed_ms": 0.021,
+      "customer_lookup_indexed_plan": [
+        "SEARCH orders USING COVERING INDEX ix_orders_customer (dataset_id=? AND customer_id=?)"
+      ],
+      "customer_lookup_scan_ms": 0.065,
+      "customer_lookup_scan_plan": [
+        "SCAN orders"
+      ],
+      "numpy_cosine_query_ms": 0.475,
+      "affected_orders": 6,
+      "injection_and_propagation_ms": 28.72,
+      "injection_to_detection_ms": 16.45,
+      "wal_capture_ms": null,
+      "recovery_ms": 12.12
+    },
+    {
+      "size": "medium",
+      "records": 102108,
+      "orders": 13800,
+      "seed": 42,
+      "ingestion_ms": 1099.14,
+      "rows_per_second": 92897.72,
+      "reconciliation_query_ms": 0.254,
+      "rolling_query_ms": 7.723,
+      "customer_lookup_indexed_ms": 0.017,
+      "customer_lookup_indexed_plan": [
+        "SEARCH orders USING COVERING INDEX ix_orders_customer (dataset_id=? AND customer_id=?)"
+      ],
+      "customer_lookup_scan_ms": 0.814,
+      "customer_lookup_scan_plan": [
+        "SCAN orders"
+      ],
+      "numpy_cosine_query_ms": 0.5,
+      "affected_orders": 61,
+      "injection_and_propagation_ms": 71.35,
+      "injection_to_detection_ms": 11.44,
+      "wal_capture_ms": null,
+      "recovery_ms": 179.1
+    },
+    {
+      "size": "large",
+      "records": 1515101,
+      "orders": 207000,
+      "seed": 42,
+      "ingestion_ms": 19994.35,
+      "rows_per_second": 75776.45,
+      "reconciliation_query_ms": 0.265,
+      "rolling_query_ms": 253.03,
+      "customer_lookup_indexed_ms": 0.018,
+      "customer_lookup_indexed_plan": [
+        "SEARCH orders USING COVERING INDEX ix_orders_customer (dataset_id=? AND customer_id=?)"
+      ],
+      "customer_lookup_scan_ms": 13.498,
+      "customer_lookup_scan_plan": [
+        "SCAN orders"
+      ],
+      "numpy_cosine_query_ms": 0.562,
+      "affected_orders": 919,
+      "injection_and_propagation_ms": 2373.51,
+      "injection_to_detection_ms": 80.62,
+      "wal_capture_ms": null,
+      "recovery_ms": 4623.89
+    }
+  ]
+}
