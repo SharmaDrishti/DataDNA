@@ -1,0 +1,107 @@
+.content.content-overview {padding-top: 0}
+
+.landing-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, .77fr);
+  align-items: center;
+  column-gap: clamp(20px, 5vw, 90px);
+  padding-block: clamp(34px, 5vw, 76px);
+  border-bottom: 1px solid var(--line);
+}
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 73% 37%, var(--lace), transparent 66%);
+}
+.landing-copy {position: relative; z-index: 1; padding-block: 10px 28px}
+.landing-copy h1 {
+  width: fit-content;
+  margin: 0 0 15px;
+  color: var(--spruce);
+  font: 700 11px/1.4 "DM Sans", system-ui, sans-serif;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.landing-title {
+  font-size: clamp(55px, 7.5vw, 116px);
+  line-height: .83;
+  letter-spacing: -.045em;
+}
+.landing-title > span {display: block; padding-bottom: .075em}
+.landing-title em {color: var(--spruce); position: relative; white-space: nowrap}
+.landing-title em::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .035em .025em;
+  height: .025em;
+  background: var(--coral);
+  transform-origin: left;
+}
+.landing-copy p {margin-top: 19px; color: var(--muted); max-width: 34ch; font-size: clamp(15px, 1.4vw, 19px); line-height: 1.55}
+.landing-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px}
+.landing-actions .button {border-radius: 24px; padding-inline: 15px 18px}
+.landing-link {display: inline-flex; align-items: center; gap: 6px; color: var(--ink); min-height: 40px;
+  background: transparent; border: 0; padding: 0; font-size: 13px; font-weight: 700}
+.landing-link:hover {text-decoration: underline; text-underline-offset: 4px}
+
+.landing-workflow {min-width: 0; padding-block: 4px; border-top: 1px solid var(--sage)}
+.landing-stage {--stage-color: var(--coral); --stage-edge: var(--bubblegum); border-bottom: 1px solid var(--line)}
+.landing-stage:nth-child(2) {--stage-color: var(--sapphire); --stage-edge: var(--arctic)}
+.landing-stage:nth-child(3) {--stage-color: var(--pistachio); --stage-edge: var(--sage)}
+.landing-stage button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 5px 11px 0;
+  border: 0;
+  color: var(--spruce);
+  background: transparent;
+  font: 400 clamp(37px, 4.2vw, 67px)/1 var(--display);
+  text-align: left;
+}
+.landing-stage button:hover, .landing-stage button[aria-pressed="true"] {color: var(--ink)}
+.landing-stage-color {width: 32px; height: 8px; border-radius: 20px; background: var(--stage-edge)}
+.landing-stage button[aria-pressed="true"] .landing-stage-color {background: var(--stage-color)}
+.landing-stage button svg {justify-self: end}
+.landing-stage-description {color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 28px 14px 51px; max-width: 33ch}
+
+.landing-health {margin-top: clamp(27px, 4vw, 58px)}
+.landing-health .section-label {margin: 0 0 13px}
+.landing-figures {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line)}
+.landing-figures > div {padding: 12px 14px 11px; border-inline-start: 1px solid var(--line)}
+.landing-figures > div:first-child {padding-inline-start: 0; border-inline-start: 0}
+.landing-figures dt {color: var(--spruce); font-size: 13px; font-weight: 700}
+.landing-figures dd {margin: 5px 0 0; font: 400 clamp(29px, 3.7vw, 60px)/1 var(--display); overflow-wrap: anywhere}
+.landing-baseline {grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 27px}
+.landing-insights {display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(15px, 3vw, 38px);
+  border-top: 1px solid var(--line); padding-top: 22px; margin-top: 14px}
+.landing-insights > section {min-width: 0}
+.landing-insights > section + section {border-inline-start: 1px solid var(--line); padding-inline-start: clamp(15px, 3vw, 38px)}
+.landing-insights h2 {margin-bottom: 6px}
+.landing-insights p {font-size: 13px; color: var(--muted); margin-bottom: 8px}
+.landing-insights .empty {border: 0; background: transparent; justify-content: start; text-align: start; padding-left: 0}
+
+@media (max-width: 870px) {
+  .landing-insights {grid-template-columns: 1fr; gap: 20px}
+  .landing-insights > section + section {border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 18px}
+}
+@media (max-width: 680px) {
+  .landing-hero {grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 12px; padding-bottom: 24px}
+  .landing-copy {padding-block: 14px 0}
+  .landing-title {font-size: clamp(50px, 11vw, 74px)}
+  .landing-stage button {padding-block: 9px}
+  .landing-figures {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .landing-figures > div:nth-child(3) {padding-inline-start: 0; border-inline-start: 0}
+  .landing-baseline {grid-template-columns: repeat(3, minmax(0, 1fr))}
+  .landing-baseline > div:nth-child(3) {padding-inline-start: 10px; border-inline-start: 1px solid var(--line)}
+}
+@media (max-width: 400px) {
+  .landing-baseline dd {font-size: 27px}
+}
