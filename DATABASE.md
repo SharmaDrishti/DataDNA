@@ -15,6 +15,8 @@
 
 Alembic installs the shared schema and the PostgreSQL-specific DDL. Startup creates the replication slot before writes can reach the API. The lightweight profile initializes the shared schema and installs audit triggers when the API starts.
 
+If `DATABASE_URL` is unset, the development server uses `datadna.sqlite` relative to its working directory.
+
 ## SQL and index examples
 
 - **B-tree** matches lookup columns in the foreign keys and customer index. The worker queue uses a state/availability index. Audit and CDC endpoints index simulation identity.
