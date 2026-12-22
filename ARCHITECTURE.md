@@ -22,6 +22,8 @@
 6. An incident report includes injected source evidence, candidate systems inferred from findings and ancestor paths, source change records, historical signatures, and downstream impact. Inference requires a captured change and a unique upstream-most candidate.
 7. A recovery preview records an ordered digest of the sandbox changes. A transaction verifies its digest, compares affected records with the baseline, removes affected projections and overlays, reruns baseline integrity checks, and commits a new audit event.
 
+See the [database guide](DATABASE.md) for the tables and indexes behind this workflow.
+
 ## Simultaneous failures and propagation
 
 Failures on the same source compose in scenario order, with breaking schema edits applied last. Distinct sources merge per destination in deterministic source order. Conflicting edits to a shared derived field use the last source in that order. The provenance path shown for a combined projection is one representative path at its scheduled depth. The traversal also returns a shortest path per reachable node with a depth cap of eight and cycle detection.
