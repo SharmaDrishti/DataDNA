@@ -27,4 +27,6 @@ python -m playwright install chromium
 python -m scripts.browser_demo
 ```
 
+If the frontend uses a different port, pass its address with `--url`.
+
 The walkthrough passed on the Apple Silicon Compose stack and saved the live captures. GitHub Actions uploads the same files after the browser job. [Overview](docs/screenshots/overview.png) · [Guided recovery](docs/screenshots/recovery.png)
