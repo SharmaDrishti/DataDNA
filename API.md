@@ -2,6 +2,8 @@
 
 The development server serves `/openapi.json`, `/docs`, and `/redoc`. Interactive documentation may load renderer assets from a public CDN. Core API routes run locally.
 
+`GET /api/health` runs a database connectivity check. A successful response includes `status: "ok"` and a `database` value of `sqlite` or `postgresql`.
+
 | Method and path | Purpose |
 | --- | --- |
 | `GET /api/health`, `/api/overview`, `/api/monitoring` | Service health, enterprise metrics, and runtime sampling. |
