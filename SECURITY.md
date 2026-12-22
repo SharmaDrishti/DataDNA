@@ -8,6 +8,7 @@ DataDNA synthesizes its own baseline and applies failures inside simulation-scop
 - The SQL endpoint accepts catalog IDs and bound parameters. PostgreSQL reduces privileges to a non-login read-only reader role for execution. There is no general-purpose query editor.
 - The WebSocket checks same-origin when the client sends an Origin header. Its activity IDs enable reconnect and backfill.
 - `.env`, runtime databases and trained artifacts are ignored. The configuration script creates random local credentials and never overwrites an existing file.
+- Use [`.env.example`](.env.example) to share port settings. Keep credential values in your local `.env`.
 - Use only model artifacts created by the local worker. The model artifact directory is not an upload target.
 
 The Compose bootstrap identity is privileged to create extensions, publications, and replication slots. Do not expose this developer configuration as a public service. A shared deployment needs authenticated RBAC, CSRF defenses, authorization at the dataset level, separated runtime identities, database privilege hardening, network ACLs, and remote backup policies.
