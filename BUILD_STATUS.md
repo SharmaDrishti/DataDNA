@@ -16,6 +16,8 @@ On December 1, 2026, the full Docker Compose verification passed on an Apple M4 
 
 The guided run had **six affected orders** and **$188.80 in simulated exposure**. After recovery, the application verified all six orders against the baseline and showed **$0.00** remaining exposure.
 
+The live PostgreSQL test requires a running Compose stack. It skips when `DATADNA_POSTGRES_API` is unset. The full verification script is `bash scripts/verify-local.sh`.
+
 ## Implementation phases
 
 1. **Database foundation** — SQLAlchemy schema, Alembic migration, PostgreSQL extensions, audit constraints, logical publication, durable queue, time-series policies and read-only SQL role.
