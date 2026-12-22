@@ -2,6 +2,8 @@
 
 Measured locally on a MacBook Air with Apple M4, 10 CPU cores, 16 GB RAM, macOS 15.7.4, and Python 3.14.2. The run used the SQLite development profile and the FastAPI in-process client. It exercised the actual durable queue, transformations, models, and recovery workers.
 
+To repeat just the small tier, run `python -m scripts.benchmark --sizes small` from the repository root.
+
 ## Baseline ingestion
 
 | Size | Records | Orders | Ingestion | Rows/s |
