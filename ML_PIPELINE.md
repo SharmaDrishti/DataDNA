@@ -4,6 +4,8 @@
 
 Start training in **ML Evaluation** with a validated baseline. The worker uses a seeded permutation of up to 2,200 order IDs, with 60% training, 20% calibration, and 20% evaluation. Training and threshold selection use clean observations. The evaluation compares held-out clean rows with separate, failure-injected copies of those same held-out IDs. The injected labels are metric targets only. They are never included in feature vectors.
 
+Each held-out order is assigned to one failure scenario for its injected copy. The clean copy of that order remains part of the evaluation set.
+
 The eight numerical inputs are log payment, reconciliation ratio, transaction count, pipeline delay, inventory difference, shipment distance, log unit price, and quantity. IDs, incident type, source, seed, and the truth labels are excluded.
 
 | Method | Signal |
