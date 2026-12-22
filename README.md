@@ -23,7 +23,7 @@ Open **http://localhost:8080** and select **Guided demo**. The console prepares 
 | Prometheus | http://localhost:9090 |
 | Grafana | http://localhost:3000 |
 
-These are the default ports. The verification checkout uses API port `18000` through `DATADNA_API_PORT` in `.env`. Grafana uses the password generated in that file.
+These are the default ports. If you change a port in `.env`, use that port in the corresponding URL. Run `docker compose ps` to see the ports published by the running services. Grafana uses the password generated in `.env`.
 
 ### Lightweight development
 
