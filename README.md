@@ -19,6 +19,7 @@ Open **http://localhost:8080** and select **Guided demo**. The console prepares 
 | DataDNA | http://localhost:8080 |
 | FastAPI OpenAPI | http://localhost:8000/openapi.json |
 | Swagger UI | http://localhost:8000/docs |
+| API health | http://localhost:8000/api/health |
 | Prometheus | http://localhost:9090 |
 | Grafana | http://localhost:3000 |
 
